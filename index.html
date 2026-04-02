@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noah Stoddard | Python Developer & AI Systems Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a0e17;--surface:#111827;--card:#1a2235;--accent:#4fc3f7;--accent-dim:rgba(79,195,247,0.15);--accent-glow:rgba(79,195,247,0.3);--text:#e2e8f0;--text-dim:#94a3b8;--white:#f8fafc;--border:rgba(79,195,247,0.12)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(79,195,247,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(79,195,247,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+  .container{max-width:900px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:80px 0}
+  .hero-label{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:20px;opacity:0;animation:fadeUp .8s ease .2s forwards}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(42px,7vw,72px);color:var(--white);line-height:1.1;margin-bottom:24px;opacity:0;animation:fadeUp .8s ease .4s forwards}
+  .hero h1 span{color:var(--accent)}
+  .hero-desc{font-size:18px;color:var(--text-dim);max-width:560px;line-height:1.7;margin-bottom:40px;opacity:0;animation:fadeUp .8s ease .6s forwards}
+  .hero-stats{display:flex;gap:48px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s ease .8s forwards}
+  .stat-number{font-family:'DM Serif Display',serif;font-size:36px;color:var(--accent);display:block}
+  .stat-label{font-size:13px;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase}
+  section{padding:80px 0}
+  .section-label{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+  .section-title{font-family:'DM Serif Display',serif;font-size:32px;color:var(--white);margin-bottom:40px}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:40px;margin-bottom:32px;position:relative;overflow:hidden;transition:border-color .3s ease}
+  .project-card:hover{border-color:var(--accent-glow)}
+  .project-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--accent),transparent)}
+  .project-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--accent);background:var(--accent-dim);padding:4px 12px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+  .project-card h3{font-family:'DM Serif Display',serif;font-size:24px;color:var(--white);margin-bottom:12px}
+  .project-card p{color:var(--text-dim);margin-bottom:24px;line-height:1.7}
+  .project-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px}
+  .metric{background:var(--surface);border-radius:8px;padding:16px;text-align:center}
+  .metric-value{font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:500;color:var(--accent)}
+  .metric-label{font-size:12px;color:var(--text-dim);margin-top:4px}
+  .tech-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tech-tag{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);background:var(--surface);border:1px solid var(--border);padding:5px 14px;border-radius:6px}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:28px;transition:border-color .3s ease}
+  .skill-card:hover{border-color:var(--accent-glow)}
+  .skill-icon{font-size:28px;margin-bottom:12px}
+  .skill-card h4{font-size:16px;font-weight:600;color:var(--white);margin-bottom:8px}
+  .skill-card p{font-size:14px;color:var(--text-dim);line-height:1.6}
+  .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .service-item{border-left:2px solid var(--accent-dim);padding:16px 0 16px 24px;transition:border-color .3s ease}
+  .service-item:hover{border-color:var(--accent)}
+  .service-item h4{font-size:16px;font-weight:500;color:var(--white);margin-bottom:6px}
+  .service-item p{font-size:14px;color:var(--text-dim);line-height:1.5}
+  .cta-section{text-align:center;padding:100px 0}
+  .cta-section h2{font-family:'DM Serif Display',serif;font-size:36px;color:var(--white);margin-bottom:16px}
+  .cta-section p{color:var(--text-dim);margin-bottom:32px;font-size:17px}
+  .cta-btn{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--bg);background:var(--accent);padding:14px 36px;border-radius:8px;text-decoration:none;letter-spacing:1px;font-weight:500;transition:all .3s ease}
+  .cta-btn:hover{background:var(--white);transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow)}
+  .footer{text-align:center;padding:40px 0;border-top:1px solid var(--border)}
+  .footer p{font-size:13px;color:var(--text-dim)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:600px){.hero-stats{gap:32px}.project-card{padding:24px}.project-metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="hero">
+    <div class="hero-label">Python Developer & AI Systems Engineer</div>
+    <h1>I build <span>AI systems</span> that run on real hardware.</h1>
+    <p class="hero-desc">Specializing in local LLM inference, GPU memory management, and multi-model orchestration. I make large AI models run on machines they were never designed for.</p>
+    <div class="hero-stats">
+      <div><span class="stat-number">400GB+</span><span class="stat-label">Models managed</span></div>
+      <div><span class="stat-number">13-25GB</span><span class="stat-label">RAM footprint</span></div>
+      <div><span class="stat-number">96+</span><span class="stat-label">Automated tests</span></div>
+    </div>
+  </div>
+  <section>
+    <div class="section-label">Featured Project</div>
+    <div class="section-title">Patent-Pending AI Platform</div>
+    <div class="project-card">
+      <span class="project-badge">Patent Filed March 2026</span>
+      <h3>Multi-Brain AI Orchestration System</h3>
+      <p>A fully local AI platform that runs entirely on-device with zero cloud dependencies. Multiple specialized AI models work together through a custom consensus engine, with centralized resource allocation in real time. The system runs over 400GB of AI models on consumer hardware through proprietary memory-mapped inference technology within a 13-25GB RAM footprint.</p>
+      <div class="project-metrics">
+        <div class="metric"><div class="metric-value">400GB+</div><div class="metric-label">Models Managed</div></div>
+        <div class="metric"><div class="metric-value">13-25GB</div><div class="metric-label">RAM Footprint</div></div>
+        <div class="metric"><div class="metric-value">3-Tier</div><div class="metric-label">Performance Ladder</div></div>
+        <div class="metric"><div class="metric-value">17-25s</div><div class="metric-label">GPU Response Time</div></div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Python 3.12</span><span class="tech-tag">CUDA 12.8</span><span class="tech-tag">llama-cpp-python</span><span class="tech-tag">Flask</span><span class="tech-tag">ZeroMQ</span><span class="tech-tag">PyTorch</span><span class="tech-tag">GGUF Inference</span><span class="tech-tag">WebSocket</span><span class="tech-tag">Kokoro TTS</span><span class="tech-tag">faster-whisper</span><span class="tech-tag">PWA</span>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">What I Work With</div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">&#x1f9e0;</div><h4>AI Model Inference</h4><p>Custom inference engines for GGUF models. Partial GPU offloading. Memory-mapped layer slicing. Quantization optimization.</p></div>
+      <div class="skill-card"><div class="skill-icon">&#x2699;&#xfe0f;</div><h4>Systems Architecture</h4><p>Multi-process service orchestration. ZeroMQ messaging. Resource monitoring and graceful degradation. Health-aware conductors.</p></div>
+      <div class="skill-card"><div class="skill-icon">&#x1f4ca;</div><h4>GPU & Memory</h4><p>CUDA optimization on consumer GPUs. VRAM/RAM budget management. Thermal profiling. Partial layer offloading strategies.</p></div>
+      <div class="skill-card"><div class="skill-icon">&#x1f310;</div><h4>Full Stack</h4><p>Flask APIs. Browser dashboards. Mobile PWA. Voice pipelines with TTS and STT. Real-time WebSocket communication.</p></div>
+      <div class="skill-card"><div class="skill-icon">&#x1f50a;</div><h4>Voice AI</h4><p>Text-to-speech with Kokoro. Speech recognition with faster-whisper. Browser audio capture. Server-side audio processing with PyAV.</p></div>
+      <div class="skill-card"><div class="skill-icon">&#x1f9ea;</div><h4>Testing & Quality</h4><p>96+ automated tests. Integration test suites covering 8 phases. CI discipline with individual commits per fix.</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="section-label">For Hire</div>
+    <div class="section-title">What I Can Build For You</div>
+    <div class="services">
+      <div class="service-item"><h4>Python Automation</h4><p>Scripts, bots, scrapers, data pipelines, API integrations, and workflow automation.</p></div>
+      <div class="service-item"><h4>AI Integration</h4><p>Add LLM capabilities to your existing tools. Local or cloud. Model selection and optimization.</p></div>
+      <div class="service-item"><h4>API Development</h4><p>REST APIs, webhook handlers, service-to-service communication, and backend systems.</p></div>
+      <div class="service-item"><h4>System Optimization</h4><p>Memory profiling, GPU utilization, performance tuning, and resource management.</p></div>
+      <div class="service-item"><h4>Dashboards & Tools</h4><p>Web-based control panels, monitoring dashboards, and internal tools with real-time data.</p></div>
+      <div class="service-item"><h4>Voice Pipelines</h4><p>TTS/STT integration, audio processing, browser-to-server voice capture, and voice-controlled apps.</p></div>
+    </div>
+  </section>
+  <div class="cta-section">
+    <h2>Have a project in mind?</h2>
+    <p>I build things that work. Let's talk about yours.</p>
+    <!-- CLAUDE CODE: Replace noah.stoddard.dev@gmail.com with the actual work email -->
+    <a href="mailto:noah.stoddard.dev@gmail.com" class="cta-btn">GET IN TOUCH</a>
+  </div>
+  <div class="footer"><p>&copy; 2026 Noah Stoddard. Alabama.</p></div>
+</div>
+</body>
+</html>
